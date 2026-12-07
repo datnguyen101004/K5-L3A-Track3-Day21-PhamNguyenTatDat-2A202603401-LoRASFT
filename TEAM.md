@@ -11,5 +11,5 @@ Hình thức: cá nhân · Lớp: L3A · Repo: `K5-L3A-Track3-Day21-PhamNguyenTa
 ## PhamNguyenTatDat-2A202603401
 
 - Phụ trách toàn bộ bài cá nhân theo đường LogiX; đã có bằng chứng audit loss mask và kiểm tra tập train không trùng task dev.
-- Dùng ChatGPT hỗ trợ chạy lệnh và tổng hợp số liệu. Trạng thái train LoRA, so sánh và export được ghi trong `submission/REPORT.md`.
+- Hoàn thành train LoRA, so sánh base vs adapted (`live`), regression check và export round-trip GGUF trên Colab L4; kết quả chi tiết ghi trong `results/` và `submission/REPORT.md`.
 - Đóng góp: 100%.
