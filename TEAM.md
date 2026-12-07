@@ -4,7 +4,7 @@ Hình thức: cá nhân · Lớp: L3A · Repo: `K5-L3A-Track3-Day21-PhamNguyenTa
 
 | STT | Họ và tên | MSSV | Vai trò | Đã nộp link LMS |
 |---|---|---|---|---|
-| 1 | Phạm Nguyễn Tất Đạt | 2A202603401 | Thực hiện bài cá nhân | Chưa xác nhận |
+| 1 | Phạm Nguyễn Tất Đạt | 2A202603401 | Thực hiện bài cá nhân | Đã nộp |
 
 # Cá nhân
 

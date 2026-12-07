@@ -39,7 +39,7 @@ Kiểm tra trên cùng 20 task dev (`k = 3`, `same_task_ids = true`, `template_k
 
 Export và lượng tử hoá (kể cả `Q4_K_M` giảm ~3 lần dung lượng so với `f16`) giữ nguyên **pass^k = 1.00**, không làm mất điểm so với bản HF.
 
-**Link Adapter & GGUF:** Thư mục `Lab21_LoRASFT_Artifacts` trên Google Drive (chưa gắn URL chia sẻ công khai — sẽ cập nhật sau khi chạy ô sao lưu Drive trên Colab).
+**Link Adapter & GGUF:** https://drive.google.com/drive/folders/1hTgjEbNv-Rxw04N42bwj59XZS1bJpxHY?usp=sharing (Google Drive — `n21-lora/`, `n21-f16.gguf`, `n21-Q8_0.gguf`, `n21-Q4_K_M.gguf`, chia sẻ công khai).
 
 ## 5 · Giới hạn
 - Do hạn chế thời gian, phần đánh giá bước 3 và round-trip bước 4 chạy trên lát dev `DEV_LIMIT = 20` task mỗi contract thay vì toàn bộ 60 task dev.
