@@ -1,27 +1,15 @@
 # LAB 21 · Nhóm
 
-Tên nhóm: [điền] · Lớp: [L3A / L3B] · Repo: [điền tên repo theo SUBMISSION.md]
+Hình thức: cá nhân · Lớp: L3A · Repo: `K5-L3A-Track3-Day21-PhamNguyenTatDat-2A202603401-LoRASFT`
 
 | STT | Họ và tên | MSSV | Vai trò | Đã nộp link LMS |
 |---|---|---|---|---|
-| 1 | [điền] (trưởng nhóm) | [điền] | [điền] | [có / chưa] |
-| 2 | [điền] | [điền] | [điền] | [có / chưa] |
-| 3 | [điền] | [điền] | [điền] | [có / chưa] |
-
-Nhóm 1 người chỉ cần điền dòng 1. Xoá các dòng không dùng.
+| 1 | Phạm Nguyễn Tất Đạt | 2A202603401 | Thực hiện bài cá nhân | Chưa xác nhận |
 
 # Cá nhân
 
-Mỗi thành viên có một mục, đặt tên theo mẫu `## HoVaTen-MSSV` (không dấu).
+## PhamNguyenTatDat-2A202603401
 
-## NguyenVanA-2201234
-
-- Checkpoint đã làm: [CP1 / CP2 / CP3 / CP4]
-- Đã làm gì: [viết 2–3 câu]
-- Đóng góp: [số]%
-
-## HoVaTen-MSSV
-
-- Checkpoint đã làm: [điền]
-- Đã làm gì: [viết 2–3 câu]
-- Đóng góp: [số]%
+- Phụ trách toàn bộ bài cá nhân theo đường LogiX; đã có bằng chứng audit loss mask và kiểm tra tập train không trùng task dev.
+- Dùng ChatGPT hỗ trợ chạy lệnh và tổng hợp số liệu. Trạng thái train LoRA, so sánh và export được ghi trong `submission/REPORT.md`.
+- Đóng góp: 100%.

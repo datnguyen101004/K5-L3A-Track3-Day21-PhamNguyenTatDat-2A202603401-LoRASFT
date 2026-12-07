@@ -1,34 +1,26 @@
 # LAB 21 · Báo cáo (1 trang)
 
-Nhóm: [điền tên thành viên] · Máy: [điền: Colab T4 / GPU / Mac / CPU] · Adapter: [điền: live do nhóm train / recorded của GV]
-Đường: [điền: LogiX / tự do: dữ liệu của nhóm, benchmark của nhóm, hay cả hai] · Model: [điền: Qwen3-0.6B hoặc model nhóm chọn]
-Repo: [điền tên repo theo SUBMISSION.md] · Thành viên và đóng góp: xem `TEAM.md`
-Link adapter / GGUF: [điền link HF hoặc Drive] · Công cụ AI đã dùng: [điền, hoặc "không"]
+Sinh viên: **Phạm Nguyễn Tất Đạt** · MSSV: **2A202603401** · Lớp: **L3A** · Bài cá nhân
+
+Đường: **LogiX** · Model: `Qwen/Qwen3-0.6B` · Máy chạy kiểm tra dữ liệu: Windows/CPU
+
+Repo: `K5-L3A-Track3-Day21-PhamNguyenTatDat-2A202603401-LoRASFT` · Công cụ AI đã dùng: ChatGPT (hỗ trợ chạy lệnh và tổng hợp bằng chứng)
 
 ## 1 · Mask audit
-[viết 2–3 câu: phần nào được tính loss, phần nào bị loại, vì sao]
+Ở `A-0002`, mask `decision` chỉ tính loss trên lời gọi `assign_vehicle` và token kết thúc: **37/1.194 token (3,1%)**. Kết quả tool là ngữ cảnh, không phải đích dự đoán; prompt inference khớp tiền tố của dòng train. Xem [mask audit](mask_audit.md) và [JSON gốc](../results/mask_audit.json).
 
 ## 2 · Train
-Config: [điền r, α, target modules, lr, epochs] · rows: [số] · thời gian: [số] phút.
-[viết 1–2 câu: loss nói gì, và vì sao không dùng nó để kết luận]
+[Kiểm tra dữ liệu](../results/data_split.json): **1.058 → 782 PASS → 727 trajectory sau khử trùng** trên cả hai contract. Dùng riêng tool-call thu được **1.040 dòng train** từ **360 `task_id`**, giao với dev bằng **0**. Sau tokenize, **3,08%** token mang loss, chiều dài p95 là **1.329** token.
 
-## 3 · Base vs adapted trên cùng dev task / benchmark item IDs (k = [số])
+Cấu hình dự kiến: LoRA `r=16`, `α=32`, `all-linear`, LR `2e-4`, 1 epoch. Đã dựng đầy đủ corpus; chưa có adapter hoặc thời gian train. Không dùng training loss để kết luận model làm đúng task: checker đánh giá kết quả tác vụ trên dev.
 
-| | prompt | pass^k | tokens / solved |
-|---|---|---|---|
-| base (prompt tốt nhất) | [điền mode] | [số] | [số] |
-| adapted | zero | [số] | [số] |
-| regression: contract còn lại | base → adapted | [số] → [số] | |
+## 3 · Base vs adapted
 
-Kết luận: [viết: train có thắng prompt mạnh nhất không, trên contract nào, đổi lại cái gì]
+Chưa đo `pass^k` hoặc token/lượt PASS, nên chưa kết luận adapted thắng hay thua. Thiết kế chạy: chọn baseline tốt hơn giữa base `zero` và `few`, so với adapted `zero` trên cùng task ID và `k=3`. Regression dùng SQL chưa được train, cùng prompt `few` cho base và adapted.
 
 ## 4 · Export
-| file | MB | pass^k |
-|---|---|---|
-| trước export (HF) | — | [số] |
-| [điền file] | [số] | [số] |
+Chưa có `export.json` hoặc link adapter/GGUF. Sau khi có adapter, merge rồi xuất f16, Q8_0 và Q4_K_M; kiểm tra template trong GGUF và chạy lại đúng lát dev để so với HF trước export.
 
-[viết 1–2 câu: export có làm mất gì không? template có nằm trong GGUF không?]
+## 5 · Giới hạn và cách chạy tiếp
 
-## 5 · Điều chúng tôi chưa chắc
-[viết: giới hạn của phép đo: số task, k, một seed, máy khác nhau …]
+Môi trường PyTorch hiện dùng CPU; lần cài PyTorch CUDA và lần tải checkpoint cục bộ chưa hoàn tất. Dùng [notebook Colab](../notebooks/Lab21_colab.ipynb) trên **T4 GPU** để chạy smoke, train, so sánh và export. Sao chép các file `results/` và metadata train từ Colab, rồi cập nhật các mục trên từ kết quả thật; tải adapter/GGUF lên Drive hoặc HF và ghi link trước khi nộp.
